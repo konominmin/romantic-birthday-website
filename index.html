@@ -163,6 +163,16 @@
       border-radius: 9999px;
     }
 
+    /* Memory frames keep the complete photo visible, even when photos have
+       different orientations. Each memory can opt into its own frame shape. */
+    .memory-frame {
+      background: linear-gradient(135deg, #F5EFE6, #FBF9F5);
+      border: 1px solid rgba(200, 169, 126, 0.28);
+    }
+    .memory-frame.landscape { aspect-ratio: 16 / 10; }
+    .memory-frame.portrait { aspect-ratio: 4 / 5; }
+    .memory-frame.tall { aspect-ratio: 3 / 4; }
+
     /* Shake animation for wrong passcode */
     @keyframes shakeX {
       0%, 100% { transform: translateX(0); }
@@ -835,31 +845,37 @@
           id: 'mem-1',
           caption: 'Happy Birthday Wifey ✨',
           image: 'images/together.jpg',
+          layout: 'portrait',
         },
         {
           id: 'mem-2',
           caption: 'အတူတူစားခဲ့တဲ့ အမှတ်တရ 🌷',
           image: 'images/restaurant-grill.jpg',
+          layout: 'landscape',
         },
         {
           id: 'mem-3',
           caption: 'အတူတူစားခဲ့တဲ့ နေ့လေး 💛',
           image: 'images/restaurant-noodles.jpg',
+          layout: 'landscape',
         },
         {
           id: 'mem-4',
           caption: 'You make every moment beautiful 🌿',
           image: 'images/portrait-waterfall.jpg',
+          layout: 'tall',
         },
         {
           id: 'mem-5',
           caption: 'My favorite person 🤍',
           image: 'images/chair-portrait.jpg',
+          layout: 'tall',
         },
         {
           id: 'mem-6',
           caption: 'Forever & always ✨',
           image: 'images/mirror-selfie.jpg',
+          layout: 'tall',
         },
       ];
 
@@ -1568,12 +1584,13 @@
           card.className = 'bg-ivory/80 border border-gold/60 rounded-2xl p-3 shadow-sm';
 
           const imgWrapper = document.createElement('div');
-          imgWrapper.className = 'w-full aspect-[16/10] rounded-xl overflow-hidden bg-cream mb-2.5 flex items-center justify-center';
+          const layout = item.layout || (item.image.includes('together') ? 'portrait' : item.image.includes('restaurant') ? 'landscape' : 'tall');
+          imgWrapper.className = `memory-frame ${layout} w-full rounded-xl overflow-hidden mb-2.5 flex items-center justify-center p-1.5`;
 
           const img = document.createElement('img');
           img.src = item.image;
           img.alt = item.caption || 'Memory photo';
-          img.className = 'w-full h-full object-cover';
+          img.className = 'w-full h-full object-contain rounded-lg';
           img.onerror = function () {
             this.src = createIllustratedCardSVG('#F5EFE6', '#C8A97E', '💖✨', 'Sweet Memory');
           };
