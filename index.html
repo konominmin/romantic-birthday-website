@@ -619,22 +619,6 @@
             <span class="mt-3 text-sm font-medium text-burgundy tracking-wide">Memories</span>
           </button>
 
-          <!-- Gift 3: Question -->
-          <button
-            id="open-question-btn"
-            type="button"
-            class="group flex flex-col items-center focus:outline-none"
-          >
-            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white border border-gold shadow-card flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:bg-cream/60 group-active:scale-95">
-              <!-- Heart Question Line Icon -->
-              <svg class="w-10 h-10 sm:w-11 sm:h-11 text-gold-dark transition-transform duration-300 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-                <path d="M10.5 9.2a1.5 1.5 0 0 1 2.9.5c0 1-1.4 1.5-1.4 2.3" />
-                <line x1="12" y1="14.5" x2="12.01" y2="14.5" />
-              </svg>
-            </div>
-            <span class="mt-3 text-sm font-medium text-burgundy tracking-wide">Question</span>
-          </button>
         </div>
 
         <!-- Subtle Replay Link -->
@@ -1388,11 +1372,6 @@
 
       document.getElementById('open-letter-btn').addEventListener('click', () => openModal(letterModal));
       document.getElementById('open-memories-btn').addEventListener('click', () => openModal(memoriesModal));
-      document.getElementById('open-question-btn').addEventListener('click', () => {
-        resetQuestionModal();
-        openModal(questionModal);
-      });
-
       document.querySelectorAll('[data-close-modal]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const targetId = btn.getAttribute('data-close-modal');
